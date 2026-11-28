@@ -9,6 +9,7 @@ import HomeScreen from './screens/HomeScreen';
 import ContactScreen from './screens/ContactScreen';
 // import BlogScreen from './screens/BlogScreen';
 import PostScreen from './screens/PostScreen';
+import BlogPostScreen from './screens/BlogPostScreen';
 import ProjectScreen from './screens/ProjectScreen';
 import PotfolioScreen from './screens/PotfolioScreen';
 
@@ -47,6 +48,8 @@ function App() {
             <Route path='/projects' element={<ProjectScreen />} />
             <Route path='/potfolio' element={<PotfolioScreen />} />
             <Route path='/posts/:id' element={<PostScreen />} />
+            <Route path='/blogs' element={<PostScreen />} />
+            <Route path='/blogs/:slug' element={<BlogPostScreen />} />
           </Routes>
         </main>
         <Footer />

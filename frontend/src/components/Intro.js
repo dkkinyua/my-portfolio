@@ -4,12 +4,12 @@ import { Card, CardContent } from '@/components/ui/card'
 
 function Intro() {
   return (
-    <Card>
-      <CardContent className='flex flex-col items-center gap-6 p-6 text-center sm:p-8'>
+    <Card className='my-4 flex min-h-[calc(100svh-10rem)] flex-col sm:my-6'>
+      <CardContent className='flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center sm:p-10'>
         <img
           src='https://cdn.dribbble.com/users/244516/screenshots/15180098/media/35301f78c0ba0d242a6703b927814e23.gif'
           alt='Profile GIF'
-          className='h-56 w-full rounded-lg object-contain'
+          className='h-56 w-full rounded-lg object-contain sm:h-72'
         />
         <div className='space-y-1'>
           <h1 className='text-2xl font-bold tracking-tight sm:text-3xl'>Denzel Kanyeki Kinyua</h1>

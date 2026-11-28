@@ -1,0 +1,6 @@
+# Secrets (Spotify client secret + refresh token live here)
+.env
+.env.*
+!.env.example
+
+*.md

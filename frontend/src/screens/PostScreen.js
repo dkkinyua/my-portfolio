@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import ShareButtons from '@/components/ShareButtons';
+import { DEVTO_USERNAME, blogPath, fetchPosts } from '@/lib/blog';
 import toast, { Toaster } from 'react-hot-toast';
 import { JellyfishSpinner } from 'react-spinners-kit';
 
@@ -9,8 +12,7 @@ function PostScreen() {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch(`https://dev.to/api/articles?username=dkkinyua`)
-            .then(response => response.json())
+        fetchPosts()
             .then(data => {
                 setPosts(data);
                 setLoading(false);
@@ -33,7 +35,17 @@ function PostScreen() {
     return (
         <div className='mx-auto w-full max-w-5xl px-4 py-6 sm:px-6'>
             <Toaster />
-            <h1 className='mb-6 text-center text-3xl font-bold tracking-tight'>Blog</h1>
+            <h1 className='mb-4 text-center text-3xl font-bold tracking-tight'>Blog</h1>
+            <div className='mb-8 flex flex-col items-center justify-between gap-3 rounded-lg border bg-muted/50 p-4 text-sm sm:flex-row'>
+                <p className='text-center text-muted-foreground sm:text-left'>
+                    Read any post right here on my portfolio, or over on dev.to to react, comment and follow.
+                </p>
+                <Button asChild variant='outline' size='sm' className='shrink-0'>
+                    <a href={`https://dev.to/${DEVTO_USERNAME}`} target='_blank' rel='noopener noreferrer'>
+                        <i className='fa-brands fa-dev'></i> Read on dev.to
+                    </a>
+                </Button>
+            </div>
             <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
                 {posts.map((post) => (
                     <Card key={post.id} className='flex flex-col overflow-hidden'>
@@ -43,9 +55,17 @@ function PostScreen() {
                         </CardHeader>
                         <CardContent className='flex-1 space-y-4'>
                             <p className='text-sm text-muted-foreground'>{post.description}</p>
-                            <Button asChild variant='outline' size='sm'>
-                                <a href={post.url} target="_blank" rel="noopener noreferrer">Read Full Post</a>
-                            </Button>
+                            <div className='flex flex-wrap gap-2'>
+                                <Button asChild size='sm'>
+                                    <Link to={blogPath(post)}><i className='fa-solid fa-book-open'></i> Read here</Link>
+                                </Button>
+                                <Button asChild variant='outline' size='sm'>
+                                    <a href={post.url} target="_blank" rel="noopener noreferrer">
+                                        <i className='fa-brands fa-dev'></i> Read on dev.to
+                                    </a>
+                                </Button>
+                            </div>
+                            <ShareButtons post={post} />
                         </CardContent>
                         <CardFooter className='justify-between text-sm text-muted-foreground'>
                             <span>❤️ {post.public_reactions_count}</span>

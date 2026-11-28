@@ -56,3 +56,29 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+/* dev.to article HTML rendered on /blogs/:slug */
+@layer components {
+  .blog-content { @apply text-base leading-7 break-words; }
+  .blog-content > * + * { @apply mt-5; }
+  .blog-content h1 { @apply mt-10 text-3xl font-bold tracking-tight; }
+  .blog-content h2 { @apply mt-10 text-2xl font-bold tracking-tight; }
+  .blog-content h3 { @apply mt-8 text-xl font-semibold; }
+  .blog-content h4 { @apply mt-6 text-lg font-semibold; }
+  .blog-content a { @apply underline underline-offset-4 hover:text-primary; }
+  .blog-content a.anchor { @apply hidden; }
+  .blog-content ul { @apply list-disc space-y-1 pl-6; }
+  .blog-content ol { @apply list-decimal space-y-1 pl-6; }
+  .blog-content blockquote { @apply border-l-4 pl-4 italic text-muted-foreground; }
+  .blog-content img { @apply mx-auto h-auto max-w-full rounded-lg; }
+  .blog-content hr { @apply my-8; }
+  .blog-content :not(pre) > code { @apply rounded bg-muted px-1.5 py-0.5 text-sm; }
+  .blog-content pre,
+  .blog-content .highlight { @apply overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm text-zinc-100; }
+  .blog-content .highlight pre { @apply m-0 p-0; }
+  .blog-content .highlight__panel { @apply hidden; }
+  .blog-content table { @apply block w-full overflow-x-auto text-sm; }
+  .blog-content th,
+  .blog-content td { @apply border px-3 py-2 text-left; }
+  .blog-content iframe { @apply w-full rounded-lg; }
+}
