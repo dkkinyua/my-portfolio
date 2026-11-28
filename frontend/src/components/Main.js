@@ -68,7 +68,7 @@ function Main() {
                     <CardDescription>I am well versed and skilled in the following areas</CardDescription>
                 </CardHeader>
                 <CardContent className='space-y-4'>
-                    <ul className='list-disc space-y-1 pl-5 text-sm sm:columns-2 sm:text-base'>
+                    <ul className='list-disc space-y-1 pl-5 text-sm sm:columns-2 sm:text-base lg:columns-3'>
                         {skills.map((skill) => (
                             <li key={skill} className='break-inside-avoid'>{skill}</li>
                         ))}
@@ -111,6 +111,8 @@ function Main() {
                 </CardContent>
             </Card>
 
+            {/* Everything below keeps the narrower reading width */}
+            <div className='mx-auto w-full max-w-5xl space-y-8'>
             {/* Project carousel */}
             <ProjectCarousel />
 
@@ -159,6 +161,7 @@ function Main() {
                         </Button>
                     </CardFooter>
                 </Card>
+            </div>
             </div>
         </div>
     );
