@@ -83,8 +83,8 @@ function BlogPostScreen() {
                 <img src={post.cover_image} alt={post.title} className='mb-6 aspect-video max-h-[32rem] w-full rounded-lg object-cover' />
             )}
 
-            <h1 className='mb-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl'>{post.title}</h1>
-            <div className='mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground'>
+            <h1 className='mb-3 text-[2.5rem] font-bold leading-tight tracking-tight lg:text-5xl'>{post.title}</h1>
+            <div className='mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.875rem] text-muted-foreground'>
                 <span>{published}</span>
                 {post.reading_time_minutes ? <span>· {post.reading_time_minutes} min read</span> : null}
                 {(post.tags || []).map((tag) => (

@@ -21,7 +21,7 @@ const navLinks = [
 
 const linkClass = ({ isActive }) =>
     cn(
-        'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground',
+        'flex items-center gap-2 rounded-md px-3 py-2 font-mono text-[0.95rem] font-medium transition-colors hover:bg-accent hover:text-accent-foreground',
         isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground'
     )
 
@@ -42,8 +42,8 @@ function Header({ darkMode, toggleDarkMode }) {
     return (
         <header className='sticky top-0 z-40 border-y bg-background/80 backdrop-blur'>
             <div className='mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6'>
-                <Link to='/' aria-label='Home'>
-                    <i className='fa-solid fa-code fa-xl'></i>
+                <Link to='/' aria-label='Home' className='font-mono text-xl font-semibold tracking-tight'>
+                    &lt;/&gt;
                 </Link>
 
                 {/* Desktop nav */}

@@ -4,9 +4,11 @@ module.exports = {
   content: ['./src/**/*.{js,jsx}', './public/index.html'],
   theme: {
     extend: {
-      // The portfolio uses PT Mono throughout (loaded in public/index.html).
+      // Fonts are loaded in public/index.html.
+      // Rule: if it's read in sentences -> Sans. If it's scanned or copied (labels, tags, code) -> Mono.
       fontFamily: {
-        sans: ['"PT Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border))',

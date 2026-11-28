@@ -120,7 +120,7 @@ function NowPlaying() {
                             id='recent-tracks'
                             className='mb-2 max-h-[calc(100dvh-14rem)] overflow-y-auto rounded-xl border bg-background/95 p-2 shadow-lg backdrop-blur'
                         >
-                            <p className='flex items-center gap-2 px-2 pb-1 pt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground'>
+                            <p className='flex items-center gap-2 px-2 pb-1 pt-1 font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground'>
                                 <i className={cn('fa-brands fa-spotify text-sm', SPOTIFY_GREEN)}></i> Recently played
                             </p>
                             {data.recent.length === 0 ? (
@@ -140,7 +140,7 @@ function NowPlaying() {
                                                     <span className='block truncate text-sm font-medium'>{item.name}</span>
                                                     <span className='block truncate text-xs text-muted-foreground'>{item.artists}</span>
                                                 </span>
-                                                <span className='shrink-0 text-xs text-muted-foreground'>{timeAgo(item.playedAt)}</span>
+                                                <span className='shrink-0 font-mono text-xs text-muted-foreground'>{timeAgo(item.playedAt)}</span>
                                             </a>
                                         </li>
                                     ))}
@@ -149,7 +149,7 @@ function NowPlaying() {
 
                             {data.playlists?.length > 0 && (
                                 <div className='mt-1 border-t pt-2'>
-                                    <p className='flex items-center gap-2 px-2 pb-2 pt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground'>
+                                    <p className='flex items-center gap-2 px-2 pb-2 pt-1 font-mono text-xs font-medium uppercase tracking-wide text-muted-foreground'>
                                         <i className={cn('fa-brands fa-spotify text-sm', SPOTIFY_GREEN)}></i> Follow my playlists
                                     </p>
                                     <ul className={cn('grid gap-2', compact ? 'grid-cols-1' : 'grid-cols-3')}>
@@ -167,7 +167,7 @@ function NowPlaying() {
                                                     <Art src={playlist.image} alt='' className={compact ? 'h-10 w-10' : 'aspect-square w-full sm:h-12 sm:w-12'} />
                                                     <span className='min-w-0'>
                                                         <span className='line-clamp-2 block text-xs font-medium sm:text-sm'>{playlist.name}</span>
-                                                        <span className='mt-0.5 flex items-center gap-0.5 text-[11px] text-muted-foreground group-hover:text-foreground'>
+                                                        <span className='mt-0.5 flex items-center gap-0.5 font-mono text-[11px] text-muted-foreground group-hover:text-foreground'>
                                                             Follow <ArrowUpRight className='size-3' />
                                                         </span>
                                                     </span>
@@ -194,7 +194,7 @@ function NowPlaying() {
                             <span className='flex items-center gap-2.5 p-2'>
                                 <Art src={track.image} alt={`${track.name} album art`} className='h-10 w-10' />
                                 <span className='min-w-0 flex-1'>
-                                    <span className='flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted-foreground'>
+                                    <span className='flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground'>
                                         <i className={cn('fa-brands fa-spotify text-xs', SPOTIFY_GREEN)}></i>
                                         {status}
                                         {nowPlaying?.isPlaying && <Equalizer />}
@@ -210,7 +210,7 @@ function NowPlaying() {
                             <span className='flex min-w-0 items-center gap-3'>
                                 <Art src={track.image} alt={`${track.name} album art`} className='h-11 w-11 sm:h-12 sm:w-12' />
                                 <span className='min-w-0'>
-                                    <span className='flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted-foreground'>
+                                    <span className='flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-muted-foreground'>
                                         <i className={cn('fa-brands fa-spotify text-sm', SPOTIFY_GREEN)}></i>
                                         {status}
                                         {nowPlaying?.isPlaying && <Equalizer />}
@@ -221,7 +221,7 @@ function NowPlaying() {
                             </span>
 
                             {/* Progress (larger screens) */}
-                            <span className='hidden items-center gap-3 text-xs tabular-nums text-muted-foreground sm:flex'>
+                            <span className='hidden items-center gap-3 font-mono text-xs tabular-nums text-muted-foreground sm:flex'>
                                 {nowPlaying ? (
                                     <>
                                         <span className='w-10 text-right'>{formatTime(elapsed)}</span>
@@ -234,7 +234,7 @@ function NowPlaying() {
                             </span>
 
                             {/* Expand hint */}
-                            <span className='flex items-center justify-end gap-2 text-xs text-muted-foreground'>
+                            <span className='flex items-center justify-end gap-2 font-mono text-xs text-muted-foreground'>
                                 <span className='hidden sm:inline'>Recently played</span>
                                 <ChevronUp className={cn('size-5 transition-transform', open && 'rotate-180')} />
                             </span>
