@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ArrowUpRight, ChevronUp } from 'lucide-react'
 
 import { Progress } from '@/components/ui/progress'
@@ -63,8 +64,14 @@ function NowPlaying() {
     const data = useSpotify()
     const [open, setOpen] = useState(false)
     const rootRef = useRef(null)
+    // On a blog post the full-width bar gets in the way of reading: shrink to a corner widget.
+    const { pathname } = useLocation()
+    const compact = /^\/blogs\/[^/]+/.test(pathname)
     const nowPlaying = data?.nowPlaying ?? null
     const now = useNow(Boolean(nowPlaying?.isPlaying))
+
+    // Close the panel when navigating, since its size depends on the page.
+    useEffect(() => setOpen(false), [pathname])
 
     useEffect(() => {
         if (!open) return
@@ -98,13 +105,16 @@ function NowPlaying() {
     return (
         <>
             {/* Keeps the footer clear of the fixed bar */}
-            <div aria-hidden='true' className='h-24' />
+            <div aria-hidden='true' className={compact ? 'h-20' : 'h-24'} />
 
             <div
                 ref={rootRef}
-                className='fixed inset-x-0 bottom-0 z-30 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4'
+                className={cn(
+                    'fixed bottom-0 z-30 pb-[max(0.5rem,env(safe-area-inset-bottom))]',
+                    compact ? 'right-0 px-2 sm:right-2 sm:pb-4' : 'inset-x-0 px-2 sm:px-4'
+                )}
             >
-                <div className='mx-auto max-w-5xl'>
+                <div className={compact ? 'ml-auto w-[min(20rem,calc(100vw-1rem))]' : 'mx-auto max-w-5xl'}>
                     {open && (
                         <div
                             id='recent-tracks'
@@ -142,16 +152,19 @@ function NowPlaying() {
                                     <p className='flex items-center gap-2 px-2 pb-2 pt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground'>
                                         <i className={cn('fa-brands fa-spotify text-sm', SPOTIFY_GREEN)}></i> Follow my playlists
                                     </p>
-                                    <ul className='grid grid-cols-3 gap-2'>
+                                    <ul className={cn('grid gap-2', compact ? 'grid-cols-1' : 'grid-cols-3')}>
                                         {data.playlists.map((playlist) => (
                                             <li key={playlist.id}>
                                                 <a
                                                     href={playlist.url ?? undefined}
                                                     target='_blank'
                                                     rel='noopener noreferrer'
-                                                    className='group flex h-full flex-col gap-2 rounded-lg p-2 transition-colors hover:bg-accent sm:flex-row sm:items-center sm:gap-3'
+                                                    className={cn(
+                                                        'group flex h-full rounded-lg p-2 transition-colors hover:bg-accent',
+                                                        compact ? 'flex-row items-center gap-3' : 'flex-col gap-2 sm:flex-row sm:items-center sm:gap-3'
+                                                    )}
                                                 >
-                                                    <Art src={playlist.image} alt='' className='aspect-square w-full sm:h-12 sm:w-12' />
+                                                    <Art src={playlist.image} alt='' className={compact ? 'h-10 w-10' : 'aspect-square w-full sm:h-12 sm:w-12'} />
                                                     <span className='min-w-0'>
                                                         <span className='line-clamp-2 block text-xs font-medium sm:text-sm'>{playlist.name}</span>
                                                         <span className='mt-0.5 flex items-center gap-0.5 text-[11px] text-muted-foreground group-hover:text-foreground'>
@@ -175,8 +188,23 @@ function NowPlaying() {
                         className='relative block w-full overflow-hidden rounded-xl border bg-background/95 text-left shadow-lg backdrop-blur transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
                     >
                         {/* Phones: a thin progress line along the top edge instead of the full slider */}
-                        {nowPlaying && <Progress value={percent} className='absolute inset-x-0 top-0 h-0.5 rounded-none sm:hidden' />}
+                        {nowPlaying && <Progress value={percent} className={cn('absolute inset-x-0 top-0 h-0.5 rounded-none', !compact && 'sm:hidden')} />}
 
+                        {compact ? (
+                            <span className='flex items-center gap-2.5 p-2'>
+                                <Art src={track.image} alt={`${track.name} album art`} className='h-10 w-10' />
+                                <span className='min-w-0 flex-1'>
+                                    <span className='flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted-foreground'>
+                                        <i className={cn('fa-brands fa-spotify text-xs', SPOTIFY_GREEN)}></i>
+                                        {status}
+                                        {nowPlaying?.isPlaying && <Equalizer />}
+                                    </span>
+                                    <span className='block truncate text-sm font-medium'>{track.name}</span>
+                                    <span className='block truncate text-xs text-muted-foreground'>{track.artists}</span>
+                                </span>
+                                <ChevronUp className={cn('size-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
+                            </span>
+                        ) : (
                         <span className='grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-2.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] sm:p-3'>
                             {/* Artwork + track */}
                             <span className='flex min-w-0 items-center gap-3'>
@@ -211,6 +239,7 @@ function NowPlaying() {
                                 <ChevronUp className={cn('size-5 transition-transform', open && 'rotate-180')} />
                             </span>
                         </span>
+                        )}
                     </button>
                 </div>
             </div>
