@@ -41,7 +41,7 @@ function Header({ darkMode, toggleDarkMode }) {
 
     return (
         <header className='sticky top-0 z-40 border-y bg-background/80 backdrop-blur'>
-            <div className='mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4 sm:px-6'>
+            <div className='flex h-14 w-full items-center justify-between px-4 sm:px-8 lg:px-12'>
                 <Link to='/' aria-label='Home' className='font-mono text-xl font-semibold tracking-tight'>
                     &lt;/&gt;
                 </Link>

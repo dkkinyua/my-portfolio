@@ -1,5 +1,5 @@
-// Dev-only: CRA's dev server doesn't run Vercel functions, so serve /api/spotify
-// from the same handler that runs in production.
+// Dev-only: CRA's dev server doesn't run Vercel functions, so serve /api/* locally
+// from the same handlers that run in production.
 const { loadEnv } = require('../scripts/loadEnv')
 
 module.exports = function (app) {

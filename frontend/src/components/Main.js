@@ -111,8 +111,7 @@ function Main() {
                 </CardContent>
             </Card>
 
-            {/* Everything below keeps the narrower reading width */}
-            <div className='mx-auto w-full max-w-5xl space-y-8'>
+            <div className='space-y-8'>
             {/* Project carousel */}
             <ProjectCarousel />
 
@@ -121,11 +120,11 @@ function Main() {
                     <CardHeader>
                         <CardTitle className='text-2xl'>Blog</CardTitle>
                     </CardHeader>
-                    <CardContent className='flex-1 text-sm'>
+                    <CardContent className='flex-1 text-base leading-relaxed'>
                         I'll be writing blogs about data analysis, data engineering, engineering, and other topics on my portfolio.
                         Keep up with the latest tech trends, and innovations in the dataverse.
                         My blog will also keep me sharp in development, so feel free to follow along on this journey!
-                        Subscribe to my blog to get the latest updates as soon as they come out by clicking the button below!
+                        Read the latest posts by clicking the button below, or follow me on dev.to to like, comment and get new posts as soon as they come out!
                     </CardContent>
                     <CardFooter className='justify-end'>
                         <Button asChild>
@@ -138,7 +137,7 @@ function Main() {
                     <CardHeader>
                         <CardTitle className='text-2xl'>Contact Me</CardTitle>
                     </CardHeader>
-                    <CardContent className='flex-1 text-sm'>
+                    <CardContent className='flex-1 text-base leading-relaxed'>
                         If you have any queries, compliments, complaints (I hope you have none), or you would want to collaborate on a project, please contact me in the form provided by pressing the button alongside or DM me on any of my social media accounts in the top of the page.
                     </CardContent>
                     <CardFooter className='justify-end'>
@@ -152,7 +151,7 @@ function Main() {
                     <CardHeader>
                         <CardTitle className='text-2xl'>Download Resume</CardTitle>
                     </CardHeader>
-                    <CardContent className='flex-1 text-sm'>
+                    <CardContent className='flex-1 text-base leading-relaxed'>
                         If you want to take a look at my resume, click the button below to download my cv in .pdf format
                     </CardContent>
                     <CardFooter className='justify-end'>

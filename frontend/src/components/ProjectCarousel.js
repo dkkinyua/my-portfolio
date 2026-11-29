@@ -98,7 +98,7 @@ function ProjectCarousel() {
                 {/* Cards only stretch to equal height when several sit side by side */}
                 <CarouselContent className='items-start md:items-stretch'>
                     {projectData.map((project, idx) => (
-                        <CarouselItem key={idx} className='md:basis-1/2 lg:basis-1/3'>
+                        <CarouselItem key={idx} className='md:basis-1/2 lg:basis-1/3 2xl:basis-1/4'>
                             <Card className='flex flex-col overflow-hidden md:h-full'>
                                 <div className='aspect-video bg-muted'>
                                     <img

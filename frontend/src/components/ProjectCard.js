@@ -57,7 +57,7 @@ const projects = [
 
 function ProjectCard() {
     return (
-        <div className='grid gap-6 md:grid-cols-2'>
+        <div className='grid gap-6 md:grid-cols-2 xl:grid-cols-3'>
             {projects.map((project, index) => (
                 <Card key={index} className='flex flex-col overflow-hidden'>
                     <div className='aspect-video bg-muted'>

@@ -3,8 +3,10 @@ import toast from 'react-hot-toast';
 
 import { Button } from '@/components/ui/button';
 import { blogShareUrl, copyToClipboard } from '@/lib/blog';
+import { cn } from '@/lib/utils';
 
-function ShareButtons({ post, size = 'sm' }) {
+// The site link is built from the post's *current* title every time, so it follows renames.
+function ShareButtons({ post, size = 'sm', compact = false, className }) {
     const siteUrl = blogShareUrl(post);
 
     const copy = async (url, label) => {
@@ -28,17 +30,39 @@ function ShareButtons({ post, size = 'sm' }) {
         }
     };
 
+    const actions = [
+        { key: 'share', icon: 'fa-solid fa-share-nodes', label: 'Share', title: `Share ${siteUrl}`, onClick: share },
+        { key: 'site', icon: 'fa-solid fa-link', label: 'Copy link', title: `Copy ${siteUrl}`, onClick: () => copy(siteUrl, 'Site') },
+        { key: 'devto', icon: 'fa-brands fa-dev', label: 'Copy dev.to link', title: `Copy ${post.url}`, onClick: () => copy(post.url, 'dev.to') },
+    ];
+
+    if (compact) {
+        return (
+            <div className={cn('flex items-center gap-0.5', className)}>
+                {actions.map((a) => (
+                    <Button
+                        key={a.key}
+                        variant='ghost'
+                        size='icon'
+                        className='h-8 w-8 text-muted-foreground hover:text-foreground'
+                        onClick={a.onClick}
+                        title={a.title}
+                        aria-label={a.label}
+                    >
+                        <i className={a.icon}></i>
+                    </Button>
+                ))}
+            </div>
+        );
+    }
+
     return (
-        <div className='flex flex-wrap gap-2'>
-            <Button variant='outline' size={size} onClick={share} title={siteUrl}>
-                <i className='fa-solid fa-share-nodes'></i> Share
-            </Button>
-            <Button variant='outline' size={size} onClick={() => copy(siteUrl, 'Site')} title={siteUrl}>
-                <i className='fa-solid fa-link'></i> Copy link
-            </Button>
-            <Button variant='outline' size={size} onClick={() => copy(post.url, 'dev.to')} title={post.url}>
-                <i className='fa-brands fa-dev'></i> Copy dev.to link
-            </Button>
+        <div className={cn('flex flex-wrap gap-2', className)}>
+            {actions.map((a) => (
+                <Button key={a.key} variant='outline' size={size} onClick={a.onClick} title={a.title}>
+                    <i className={a.icon}></i> {a.label}
+                </Button>
+            ))}
         </div>
     );
 }
